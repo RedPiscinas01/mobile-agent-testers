@@ -214,5 +214,14 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "javiera",
+    "platform": "web",
+    "profile": "Dueña de una empresa chica de mantención de piscinas en Chile, 42 años, usa el celular en terreno entre visitas a clientes, no es muy técnica, lee en español.",
+    "goal": "Crear una cuenta para su empresa (es la dueña, no una técnica), agregar un cliente nuevo con los datos básicos de su piscina, y generar una cotización para ese cliente.",
+    "locale": "es-CL",
+    "geo": [-33.4489, -70.6693],
+    "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light"}
   }
 ]
