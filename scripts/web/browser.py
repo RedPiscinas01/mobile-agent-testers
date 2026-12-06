@@ -94,6 +94,10 @@ class Browser:
             opts.update(
                 record_video_dir=f"results/{env.get('PERSONA', 'web')}/video", record_video_size=device["viewport"]
             )
+        # Lets a protected Vercel preview through without making it public: the secret comes from
+        # a GitHub Actions secret (never a workflow input, which would be logged in a public repo).
+        if env.get("WEB_PROTECTION_BYPASS"):
+            opts["extra_http_headers"] = {"x-vercel-protection-bypass": env["WEB_PROTECTION_BYPASS"]}
         self.browser = getattr(pw, self.engine).launch(headless=True)
         self.context = self.browser.new_context(**opts)
         if self.hosts:
