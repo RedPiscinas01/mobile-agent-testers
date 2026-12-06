@@ -106,8 +106,15 @@ class Browser:
             self.context.route_web_socket(blocked, lambda ws: ws.close())
         self._watch(self.context.new_page(), opened=False)
         self.context.on("page", self._watch)  # after the first page: only tabs the site opens
+        start_url = env["WEB_URL"]
+        if env.get("WEB_PROTECTION_BYPASS"):
+            # A Vercel "shareable link" bypass secret only works through this query param on the
+            # first request (it sets a cookie for the rest of the session) — the header alone
+            # (sent above) is for the project-wide automation-bypass secret, a different thing.
+            sep = "&" if "?" in start_url else "?"
+            start_url += f"{sep}x-vercel-protection-bypass={env['WEB_PROTECTION_BYPASS']}&x-vercel-set-bypass-cookie=true"
         try:
-            self.page.goto(env["WEB_URL"], wait_until="domcontentloaded", timeout=60000)
+            self.page.goto(start_url, wait_until="domcontentloaded", timeout=60000)
         except Exception as e:  # the tester sees it on the first screenshot and reports it
             self.note(f"the start page did not load: {str(e).splitlines()[0][:200]}")
 
